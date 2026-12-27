@@ -1,0 +1,11 @@
+/审稿01/
+templates/shanhe/marks/
+machine.tex
+*.aux
+*.log
+*.out
+templates/shanhe/review.pdf
+__pycache__/
+*.otf
+*.ttf
+*.ttc

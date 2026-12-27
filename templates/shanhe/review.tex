@@ -1,0 +1,184 @@
+\documentclass[UTF8,fontset=none,scheme=plain]{ctexart}
+\usepackage{ybhproof}
+\begin{document}
+\color{ink}\sz{12}{22}
+\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm]
+\fill[sand] (0,0) rectangle (182,257);
+\fill[red!87] (136,137) circle (26);
+\foreach \i in {0,...,8}{\draw[sand,line width=.4pt] (109,117+\i*2) -- (164,117+\i*2);}
+\fill[sea!26!sand] (0,87) -- (0,119) .. controls (35,99) and (49,147) .. (83,128) .. controls (123,100) and (143,119) .. (182,143) -- (182,0) -- (0,0);
+\fill[sea!65!sand] (0,143) .. controls (55,127) and (46,98) .. (112,98) .. controls (150,99) and (154,114) .. (182,111) -- (182,0) -- (0,0);
+\fill[ink] (0,115) .. controls (43,113) and (74,64) .. (132,87) -- (182,100) -- (182,0) -- (0,0);
+\foreach \i in {0,...,34}{\draw[sea!80!white,opacity=.55,line width=.28pt] (0,113-\i*2.4) .. controls (52,112-\i*2.5) and (71,56-\i*1.58) .. (134,85-\i*1.7) -- (183,98-\i*1.96);}
+\fill[sand] (97,89) .. controls (29,70) and (171,70) .. (57,0) -- (95,0) .. controls (172,74) and (31,69) .. (97,89);
+\node[anchor=west,inner sep=0] at (17,236) {\hei\bfseries\sz{11}{14}YBH\quad 一编汇};
+\node[anchor=east] at (166,236) {\sz{10}{13}TYPESETTER\quad / \quad 01};
+\draw[ink] (17,228)--(165,228);
+\node[anchor=west,inner sep=0] at (15,198) {\heavy\sz{51}{61}山河入卷};
+\node[anchor=west,inner sep=0] at (18,172) {\hei\sz{13}{18}中文排版样本\quad 书刊、讲义、论文与试卷};
+\node[anchor=west,white] at (16,16) {\sz{9}{12}DESIGN PROOF\quad 01};
+\node[anchor=east,sand] at (166,17) {\sz{26}{26}\seal{C}};
+\end{tikzpicture}
+\clearpage
+\newcommand\story[2]{\running{书刊\quad / \quad #1}{散文选读\quad · \quad 太子河畔}
+\tagline{卷一 \quad / \quad 冬日小记}\par\vspace{4mm}
+\titleline{河上的第一班车}
+{\hei\color{dim}\sz{9}{15}一编汇编辑部\quad 原创试排文字\hfill #2\par}
+\vspace{6mm}
+{\ifnum#1=1\relax\light\fi\sz{12}{24}\setlength{\parindent}{2em}
+六点四十分，桥边的早点铺刚掀起半扇卷帘门。白汽顺着门缝涌出来，先是遮住了那辆蓝色的自行车，接着又遮住了我。等风把它吹开，河对岸的山已经亮了。\par
+我每天都坐第一班车过河。靠窗第三排有一个好处，车子转弯的时候，能从前面的玻璃里看见桥的另一头，也能从旁边的玻璃里看见正在远去的家。\par
+那天，司机在桥上停了一小会儿。前排有人站起来问：“怎么啦？”他指了指窗外。我们顺着他的手望过去，只见一群野鸭从冰面上摇摇摆摆地走过，到了水边，扑通一声，全都不见了。\par
+车厢里响起一阵很轻的笑声。一个背书包的小姑娘趴在车窗上，用戴着手套的右手在玻璃上擦出一个圆。她把脸贴过去，看了好久。\par
+“它们不冷吗？”她问。旁边的人想了一会儿，朝河心指了指：“你瞧，水还在走呢。”桥墩背后有一道窄窄的水路，在薄冰之间弯了个弯。刚才不见的野鸭，正从那道弯里一只接一只地游出来。\par
+车子重新开动。太阳越过山脊，把桥栏的影子一格一格投在车厢里。小姑娘伸出手，试着接住那些从膝盖上滑过去的亮光。到了学校那一站，她拎起书包，在结了霜的玻璃上又添了两笔。\par
+后来，车上的人陆续下去了。我坐到终点，回头看见那个圆还在，里面恰好装得下一整座山。山顶上，多了两只飞鸟。\par}
+\vfill
+{\color{red}\rule{13mm}{.75pt}}\par
+{\kai\sz{12}{21}只因那扇窗，我记住了一个冬天。\quad{\color{red}\seal{C}}\par}
+\clearpage}
+\story{1}{A \quad 思源黑体 Light \quad 12 / 24 bp}
+\story{2}{B \quad 思源宋体 Regular \quad 12 / 24 bp}
+\running{专著\quad / \quad BOOK}{第一章\quad 观察与测量}
+{\color{red}\romanface\sz{54}{56}01}\hspace{6mm}\raisebox{3mm}{\heavy\sz{24}{30}怎样量一条河？}\par
+{\color{sea}\rule{\linewidth}{1pt}}\par\bigskip
+{\kai\sz{14}{23}从教室的窗户望去，河是一条线。走到岸边，线有了宽度。\par}
+\topic{1.1 \quad 选定观测点}
+在平直河岸上取两点 $A$、$B$，使对岸的树 $C$ 与 $A$ 的连线垂直于河岸。量出基线 $AB$，再测出从 $B$ 望向树的视线与基线的夹角。\par
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mist] (-1,.15) rectangle (11,3);
+\foreach \x in {2,4,6,8,10}\draw[sea!45] (\x,2.35) -- ++(.6,0);
+\draw[sea,thick] (0,0)node[below]{$A$} -- (0,3)node[above]{$C$} -- (6,0)node[below]{$B$} -- cycle;
+\draw (0,.3)--(.3,.3)--(.3,0);
+\draw[red] (4.8,0) arc (180:153.435:1.2);
+\node[red] at (4.25,.38) {$\theta$};
+\node at (3,-.35) {$b$};
+\node at (-.42,1.5) {$w$};
+\node[sea] at (8.25,1.35) {$w=b\tan\theta$};
+\end{tikzpicture}\par
+{\hei\sz{9}{13}\color{dim}图 1.1 \quad 单岸测宽示意，图形未按实际比例绘制。}
+\end{center}
+\topic{1.2 \quad 从角度得到距离}
+若基线长为 $30\,\mathrm{m}$，测得夹角为 $45^\circ$，则河宽也为 $30\,\mathrm{m}$。这个结果依赖于直角假设。若两岸弯曲，应先说明所测的是哪一条线段。\par
+\asidebox{观察札记}{桥头的一棵树可以当作标记，树冠却不适合充当测量点。两人若各自瞄准一根树枝，看似测量同一个目标，实际画出的却是两个不同的三角形。请先约定树干与地面相接的位置。}
+\vfill{\sz{9}{15}\color{dim}本章练习\quad 改变基线长度，比较两次测量的结果。}
+\clearpage
+\running{讲义\quad / \quad NOTE}{数学\quad · \quad 第 04 讲}
+\tagline{三角函数 \quad / \quad 课堂笔记}\par\medskip
+\titleline{角度差一度，结果差多少？}
+\asidebox{思考 \quad 01}{两组同学在同一段河岸各测一次。基线均为 30 米，第一组读数为 $45^\circ$，第二组读数为 $46^\circ$。两组结果相差多少？}
+\topic{一\quad 建立关系}
+设河宽为 $w$，基线长为 $b$，观测角为 $\theta$。在直角三角形中，角的对边与邻边之比为该角的正切。
+\[
+ \tan\theta=\frac{w}{b}\qquad\Longrightarrow\qquad
+ \color{sea}w=b\tan\theta .
+\]
+\topic{二\quad 代入读数}
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr}
+\toprule
+组别 & 观测角 & 正切值（约） & 河宽（米） \\
+\midrule
+第一组 & $45^\circ$ & 1.0000 & 30.00 \\
+第二组 & $46^\circ$ & 1.0355 & 31.07 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\kai\color{red}读数只差一度，两组测得的河宽却相差约 1.07 米。}\par
+\topic{三\quad 试一试}
+若把观测角从 $60^\circ$ 改为 $61^\circ$，仍用原来的基线，测量结果的变化会更大还是更小？写出你的判断和理由。
+\response{3}
+\clearpage
+\newgeometry{layoutwidth=210mm,layoutheight=297mm,left=24mm,right=24mm,top=24mm,bottom=24mm}
+\setlength\headwidth{\textwidth}
+\special{papersize=210mm,297mm}
+\sz{12}{22}
+\running{论文\quad / \quad PAPER}{测量方法\quad · \quad 教学示例}
+\begin{center}
+{\heavy\sz{21}{30}单岸测宽中的角度误差分析\par}
+{\romanface\sz{14}{19}Angular Errors in Single-Bank Width Estimates\par}
+\medskip
+{\hei\sz{10}{16}一编汇编辑部 \quad / \quad 数学教学示例\par}
+\end{center}
+\asidebox{摘\quad 要}{在基线长度固定的条件下，角度读数的微小变化会改变河宽估计值。本文从正切函数建立误差模型，比较三个角度的相对敏感度。计算示例表明，在仅考虑角度误差时，观测角取 $45^\circ$ 可使一阶相对误差系数最小。}
+{\hei\sz{10}{18}关键词\quad 三角测量　相对误差　观测角\par}
+\medskip
+{\romanface\sz{10.95}{17}\textbf{Abstract.} We compare the relative sensitivity of three angular measurements. For a fixed baseline, the first-order relative error coefficient reaches its minimum at $45^\circ$ when only angular uncertainty is considered.\par}
+\begin{multicols}{2}
+\romanface\sz{10.95}{19}\setlength{\parindent}{2em}
+\topic{1\quad 模型}
+设基线长度为 $b>0$，观测角为 $\theta$。在直角三角形模型中，宽度估计为 $w=b\tan\theta$。若基线没有测量误差，只考虑小幅角度变化，则有
+\begin{equation}
+ \frac{\mathrm{d}w}{w}=\frac{2}{\sin 2\theta}\,\mathrm{d}\theta .
+\end{equation}
+式中角度微分以弧度计。定义相对敏感度 $K(\theta)=2/\sin 2\theta$。
+\topic{2\quad 极值}
+对 $0<\theta<\pi/2$，有 $0<\sin 2\theta\leq 1$，故 $K(\theta)\geq 2$。等号仅在 $\theta=\pi/4$ 时成立。此时河宽与基线等长。\par
+\columnbreak
+\topic{3\quad 数值比较}
+选择关于 $45^\circ$ 对称的两组角度作为对照，所得结果见表 1。
+\begin{center}
+{\hei\sz{9}{15}表 1　角度与相对敏感度}\par
+\begin{tabular}{cr}
+\toprule
+观测角 & $K(\theta)$ \\
+\midrule
+$30^\circ$ & 2.309 \\
+$45^\circ$ & 2.000 \\
+$60^\circ$ & 2.309 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{4\quad 适用边界}
+模型没有计入基线误差，也没有计入河岸偏离直线造成的系统偏差。实际选择测量位置时，还需考虑场地和视线条件。
+\end{multicols}
+\topic{5\quad 一个可复核的例子}
+{\sz{11}{19}取 $b=30\,\mathrm{m}$，若角度由 $45^\circ$ 增至 $46^\circ$，一阶近似给出的相对变化为 $2\pi/180\approx3.49\%$。直接计算得到 $\tan46^\circ-1\approx3.55\%$。两者相差约 0.06 个百分点，说明近似值与实际变化有差别。这里的差别来自高阶项，并非第二次测量造成的额外误差。\par}
+\vfill{\hei\sz{9}{14}\color{dim}说明\quad 表中数值来自公式计算，仅用于版面审阅。}
+\clearpage
+\special{papersize=210mm,297mm}\sz{12}{22}\running{试卷\quad / \quad EXAM}{数学\quad · \quad 本卷共一页}
+\begin{center}
+{\heavy\sz{20}{30}三角测量与函数应用\par}
+{\hei\sz{10}{18}课堂练习 \qquad 时间 20 分钟 \qquad 满分 30 分\par}
+\end{center}
+班级 \rule{28mm}{.4pt}\hfill 姓名 \rule{28mm}{.4pt}\hfill 学号 \rule{28mm}{.4pt}\par
+\topic{一、选择题\quad {\sz{10}{15}每题 4 分，共 8 分}}
+1.\quad 在直角三角形中，若锐角为 $45^\circ$，其对边长为 8，则邻边长为（\hspace{6mm}）。\par
+\quad A.\ $4$ \hfill B.\ $4\sqrt 2$ \hfill C.\ $8$ \hfill D.\ $8\sqrt 2$\quad\par\medskip
+2.\quad 当 $0^\circ<\theta<90^\circ$ 时，若 $b$ 为正常数，随 $\theta$ 增大，$b\tan\theta$（\hspace{6mm}）。\par
+\quad A.\ 逐渐增大\hfill B.\ 逐渐减小\hfill C.\ 保持不变\hfill D.\ 先增大后减小\quad\par
+\topic{二、填空题\quad {\sz{10}{15}每题 5 分，共 10 分}}
+3.\quad 已知基线长为 20 米，观测角为 $60^\circ$，则河宽为 \rule{32mm}{.4pt} 米。\par\medskip
+4.\quad 若 $\tan\theta=0.75$，河宽为 18 米，则基线长为 \rule{32mm}{.4pt} 米。\par
+\topic{三、解答题\quad {\sz{10}{15}本题 12 分，写出计算过程}}
+5.\quad 河岸上有 $A$、$B$、$D$ 三点依次共线，对岸有一棵树 $C$，且 $AC\perp AD$。在 $B$ 点测得 $\angle ABC=60^\circ$，在 $D$ 点测得 $\angle ADC=45^\circ$，已知 $BD=12$ 米。\par
+\quad （1）设 $AB=x$ 米，分别用含 $x$ 的式子表示 $AC$。（6 分）\par
+\quad （2）求河宽 $AC$ 的精确值。（6 分）
+\response{8}
+\clearpage
+\special{papersize=210mm,297mm}\sz{12}{22}\running{字样\quad / \quad TYPE}{字体审阅\quad · \quad 实际字形}
+\titleline{字的轻重与呼吸}
+\medskip
+\tagline{01 \quad 正文对照 \quad / \quad 同一字号 12 bp}\par
+\newcommand\sample[2]{\par\smallskip{\hei\sz{9}{14}\color{dim}#1\par}{#2\sz{12}{23}“只因山河远阔，”她说，“我们才记得归途。”\quad YBH 2027\par}}
+\sample{A \quad 思源黑体 SC · Light}{\light}
+\sample{B \quad 思源宋体 SC · Regular}{}
+\sample{C \quad 思源黑体 CN · Regular}{\hei}
+\sample{D \quad 霞鹜文楷 · Regular}{\kai}
+\bigskip
+\tagline{02 \quad 专用合字 \quad / \quad 左至右为 12、24、40 bp}\par
+\newcommand\rowmark[2]{\par\noindent\makebox[53mm][l]{\hei\sz{11}{16}#2}\makebox[24mm]{\sz{12}{14}\seal{#1}}\makebox[31mm]{\sz{24}{28}\seal{#1}}{\sz{40}{48}\seal{#1}}\par\medskip}
+\rowmark{A}{01 \quad 方正黑体风格}
+\rowmark{B}{02 \quad 思源黑体风格}
+\rowmark{C}{03 \quad 思源宋体风格}
+\tagline{03 \quad 中西混排与标点}\par\medskip
+{\sz{12}{22}《山河入卷》第一辑（2027）——河流、山城与人。\\
+河宽为 $30\,\mathrm{m}$，比例尺为 1∶500，误差约为 3.55\%。\par}
+\vfill
+\asidebox{审阅建议}{先看第 2、3 页，选择长文正文。再看合字的小字号效果。正文中的“只因”保留为两个普通汉字，只有印记采用专用字形。}
+\end{document}
+
+
+
