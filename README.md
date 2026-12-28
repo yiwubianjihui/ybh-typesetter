@@ -8,6 +8,16 @@
 
 ![山河入卷八页样张](proofs/preview.png)
 
+## 第二次审定
+
+[默认样张](proofs/review.pdf) 使用宋体正文、衬线公式和黑体小标题。[切换对照](proofs/alternate.pdf) 使用黑体正文、非衬线公式和宋体小标题。第 5、6、8 页适合并排看。首三页固定。三个参数可独立设置，选项均为 serif 和 sans。
+
+![标题与公式局部](proofs/detail.png)
+
+    python -X utf8 templates/shanhe/build.py --text sans --math sans --heading serif
+
+需安装 unicode-math 和对应 OpenType 数学字体。可用 --plain 测试普通文字印记。可选地区字体与缺字处理见 [字体规范](docs/FONTS.md)。
+
 ## 复现样张
 
 直接查看 PDF 无需安装。复现环境为 Windows、Python 3、TeX Live 2026，使用 XeLaTeX、ctex、xeCJK、TikZ 等。先核对 [样式前 15 行](templates/shanhe/ybhproof.sty) 的字体文件名及 TTC 索引。UF 指用户字体目录，WF 指系统字体目录。准备好字体后从仓库根目录运行

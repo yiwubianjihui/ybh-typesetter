@@ -1,0 +1,89 @@
+\RequirePackage[mathrm=sym,mathit=sym]{unicode-math}
+\ifdefined\YBHmathSans
+  \setmathfont{NewCMSansMath-Regular.otf}
+\else
+  \setmathfont{texgyretermes-math.otf}
+\fi
+\setoperatorfont\symup
+% Pair Western and CJK faces at the point of selection.
+\newfontfamily\serifLatin[Path=\WF,BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\newfontfamily\lightLatin[Path=\UF]{InterStatic-Light.ttf}
+\newfontfamily\wkLatin[Path=\UF]{InterStatic-Italic.ttf}
+\newCJKfontfamily\song[Path=\WF,BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\newcommand\YBHSerif{\serifLatin\song}
+\newcommand\YBHSans{\rmfamily\sansCJK}
+\newcommand\light{\lightLatin\lightCJK}
+\newcommand\hei{\YBHSans}
+\newcommand\kai{\wkLatin\wkCJK}
+\ifdefined\YBHtextSans
+  \let\YBHBody\YBHSans
+\else
+  \let\YBHBody\YBHSerif
+\fi
+\ifdefined\YBHheadingSans
+  \let\YBHHeading\YBHSans
+\else
+  \let\YBHHeading\YBHSerif
+\fi
+
+% Optional glyph coverage for Windows installations.
+\xeCJKsetup{AutoFallBack=true}
+\ifdefined\fallbacksansCJK
+  \edef\applyFallback{\noexpand\setCJKfallbackfamilyfont{sansCJK}[Path=\WF]{\fallbacksansCJK}}
+  \applyFallback
+\fi
+\ifdefined\fallbacklightCJK
+  \edef\applyFallback{\noexpand\setCJKfallbackfamilyfont{lightCJK}[Path=\WF]{\fallbacklightCJK}}
+  \applyFallback
+\fi
+\ifdefined\fallbackwkCJK
+  \edef\applyFallback{\noexpand\setCJKfallbackfamilyfont{wkCJK}[Path=\WF]{\fallbackwkCJK}}
+  \applyFallback
+\fi
+\ifdefined\fallbacksong
+  \edef\applyFallback{\noexpand\setCJKfallbackfamilyfont{song}[Path=\WF]{\fallbacksong}}
+  \applyFallback
+\fi
+\ifdefined\fileWKja
+  \newCJKfontfamily\WKjaface[Path=\pathWKja]{\fileWKja}
+  \ifdefined\fallbackwkCJK
+    \edef\applyFallback{\noexpand\setCJKfallbackfamilyfont{WKjaface}[Path=\WF]{\fallbackwkCJK}}
+    \applyFallback
+  \fi
+  \newcommand\YBHWKja{\wkLatin\WKjaface}
+\fi
+\ifdefined\fileWKtc
+  \newCJKfontfamily\WKtcface[Path=\pathWKtc]{\fileWKtc}
+  \ifdefined\fallbackwkCJK
+    \edef\applyFallback{\noexpand\setCJKfallbackfamilyfont{WKtcface}[Path=\WF]{\fallbackwkCJK}}
+    \applyFallback
+  \fi
+  \newcommand\YBHWKtc{\wkLatin\WKtcface}
+\fi
+\ifdefined\fileWKkr
+  \newCJKfontfamily\WKkrface[Path=\pathWKkr]{\fileWKkr}
+  \ifdefined\fallbackwkCJK
+    \edef\applyFallback{\noexpand\setCJKfallbackfamilyfont{WKkrface}[Path=\WF]{\fallbackwkCJK}}
+    \applyFallback
+  \fi
+  \newcommand\YBHWKkr{\wkLatin\WKkrface}
+\fi
+\ifdefined\fileEmoji
+  \newfontfamily\emojiFace[Path=\pathEmoji]{\fileEmoji}
+  \newcommand\YBHEmoji[1]{{\emojiFace #1}}
+\fi
+
+\newcommand\regionalSerif[1]{%
+  \ifcsname serifIndex#1\endcsname
+    \edef\bindFace{\noexpand\setCJKfamilyfont{song#1}[Path=\UF,FontIndex=\csname serifIndex#1\endcsname]{SourceHanSerif.ttc}}\bindFace
+    \ifdefined\fallbacksong
+      \edef\applyFallback{\noexpand\setCJKfallbackfamilyfont{song#1}[Path=\WF]{\fallbacksong}}
+      \applyFallback
+    \fi
+    \expandafter\newcommand\csname YBHSerif#1\endcsname{\serifLatin\CJKfamily{song#1}}%
+  \fi
+}
+\regionalSerif{ja}
+\regionalSerif{kr}
+\regionalSerif{tc}
+\regionalSerif{hk}

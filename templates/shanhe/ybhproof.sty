@@ -3,12 +3,13 @@
 \input{machine.tex}
 \geometry{paperwidth=182mm,paperheight=257mm,left=18.833mm,right=15mm,top=21mm,bottom=20.1mm,headheight=15pt,headsep=7mm,footskip=11mm}
 \setmainfont[Path=\UF,BoldFont=InterStatic-Bold.ttf,ItalicFont=InterStatic-Italic.ttf]{InterStatic-Regular.ttf}
-\newfontfamily\romanface{TeX Gyre Termes}
+
 \setCJKmainfont[Path=\WF,BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
-\newCJKfontfamily\light[Path=\UF,FontIndex=7]{SourceHanSans.ttc}
-\newCJKfontfamily\hei[Path=\UF,BoldFont=SourceHanSansCN-Bold.otf]{SourceHanSansCN-Regular.otf}
+\newCJKfontfamily\lightCJK[Path=\UF,FontIndex=7]{SourceHanSans.ttc}
+\newCJKfontfamily\sansCJK[Path=\UF,BoldFont=SourceHanSansCN-Bold.otf]{SourceHanSansCN-Regular.otf}
 \newCJKfontfamily\heavy[Path=\WF]{SourceHanSerifSC-Heavy.otf}
-\newCJKfontfamily\kai[Path=\WF]{LXGWWenKai-Regular.ttf}
+\newCJKfontfamily\wkCJK[Path=\WF]{LXGWWenKai-Regular.ttf}
+\input{roles.tex}
 \ifdefined\YBHMarks
 \newfontfamily\markA[Path=marks/]{m1.otf}
 \newfontfamily\markB[Path=marks/]{m2.otf}
@@ -26,9 +27,9 @@
 \definecolor{dim}{HTML}{516573}
 \newcommand\sz[2]{\fontsize{#1bp}{#2bp}\selectfont}
 \newcommand\tagline[1]{{\hei\bfseries\sz{9}{14}\color{sea}#1}}
-\newcommand\topic[1]{\par\medskip{\hei\bfseries\sz{14}{21}\color{sea}#1\par}\smallskip}
+\newcommand\topic[1]{\par\medskip{\YBHHeading\bfseries\sz{14}{21}\color{sea}#1\par}\smallskip}
 \newcommand\titleline[1]{{\heavy\sz{26}{34}#1\par}}
-\newcommand\running[2]{\fancyhf{}\fancyhead[L]{\tagline{YBH\quad / \quad #1}}\fancyhead[R]{{\hei\color{dim}\sz{9}{12}#2}}\fancyfoot[L]{{\sz{10}{13}\color{red}\seal{C}}\enspace{\hei\sz{8}{12}\color{dim}一编汇 \quad 排版样张}}\fancyfoot[R]{\sz{9}{12}\textbf{0\thepage}}\pagestyle{fancy}}
+\newcommand\running[2]{\fancyhf{}\fancyhead[L]{\tagline{YBH\quad / \quad #1}}\fancyhead[R]{{\hei\color{dim}\sz{9}{12}#2}}\fancyfoot[L]{{\sz{10}{13}\color{red}\seal{C}}\enspace{\hei\sz{8}{12}\color{dim}一编汇 \quad 排版样张}}\fancyfoot[R]{\hei\sz{9}{12}\textbf{0\thepage}}\pagestyle{fancy}}
 \newcommand\asidebox[2]{\par\medskip\noindent\begingroup\setlength\fboxsep{4mm}\colorbox{mist}{\parbox{\dimexpr\linewidth-8mm\relax}{\tagline{#1}\par\smallskip\sz{11}{18}#2}}\endgroup\par}
 \newcommand\response[1]{\par\foreach \i in {1,...,#1}{\vspace{6mm}\noindent{\color{dim!45}\rule{\linewidth}{.35pt}}\par}}
 \setlength{\parindent}{0pt}

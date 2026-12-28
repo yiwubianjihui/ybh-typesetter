@@ -40,8 +40,9 @@
 \clearpage}
 \story{1}{A \quad 思源黑体 Light \quad 12 / 24 bp}
 \story{2}{B \quad 思源宋体 Regular \quad 12 / 24 bp}
+\YBHBody
 \running{专著\quad / \quad BOOK}{第一章\quad 观察与测量}
-{\color{red}\romanface\sz{54}{56}01}\hspace{6mm}\raisebox{3mm}{\heavy\sz{24}{30}怎样量一条河？}\par
+{\color{red}\serifLatin\bfseries\sz{54}{56}01}\hspace{6mm}\raisebox{3mm}{\heavy\sz{24}{30}怎样量一条河？}\par
 {\color{sea}\rule{\linewidth}{1pt}}\par\bigskip
 {\kai\sz{14}{23}从教室的窗户望去，河是一条线。走到岸边，线有了宽度。\par}
 \topic{1.1 \quad 选定观测点}
@@ -98,16 +99,16 @@
 \running{论文\quad / \quad PAPER}{测量方法\quad · \quad 教学示例}
 \begin{center}
 {\heavy\sz{21}{30}单岸测宽中的角度误差分析\par}
-{\romanface\sz{14}{19}Angular Errors in Single-Bank Width Estimates\par}
+{\YBHBody\sz{14}{19}Angular Errors in Single-Bank Width Estimates\par}
 \medskip
 {\hei\sz{10}{16}一编汇编辑部 \quad / \quad 数学教学示例\par}
 \end{center}
 \asidebox{摘\quad 要}{在基线长度固定的条件下，角度读数的微小变化会改变河宽估计值。本文从正切函数建立误差模型，比较三个角度的相对敏感度。计算示例表明，在仅考虑角度误差时，观测角取 $45^\circ$ 可使一阶相对误差系数最小。}
 {\hei\sz{10}{18}关键词\quad 三角测量　相对误差　观测角\par}
 \medskip
-{\romanface\sz{10.95}{17}\textbf{Abstract.} We compare the relative sensitivity of three angular measurements. For a fixed baseline, the first-order relative error coefficient reaches its minimum at $45^\circ$ when only angular uncertainty is considered.\par}
+{\YBHBody\sz{10.95}{17}\textbf{Abstract.} We compare the relative sensitivity of three angular measurements. For a fixed baseline, the first-order relative error coefficient reaches its minimum at $45^\circ$ when only angular uncertainty is considered.\par}
 \begin{multicols}{2}
-\romanface\sz{10.95}{19}\setlength{\parindent}{2em}
+\YBHBody\sz{10.95}{19}\setlength{\parindent}{2em}
 \topic{1\quad 模型}
 设基线长度为 $b>0$，观测角为 $\theta$。在直角三角形模型中，宽度估计为 $w=b\tan\theta$。若基线没有测量误差，只考虑小幅角度变化，则有
 \begin{equation}
@@ -164,7 +165,7 @@ $60^\circ$ & 2.309 \\
 \tagline{01 \quad 正文对照 \quad / \quad 同一字号 12 bp}\par
 \newcommand\sample[2]{\par\smallskip{\hei\sz{9}{14}\color{dim}#1\par}{#2\sz{12}{23}“只因山河远阔，”她说，“我们才记得归途。”\quad YBH 2027\par}}
 \sample{A \quad 思源黑体 SC · Light}{\light}
-\sample{B \quad 思源宋体 SC · Regular}{}
+\sample{B \quad 思源宋体 SC · Regular}{\YBHSerif}
 \sample{C \quad 思源黑体 CN · Regular}{\hei}
 \sample{D \quad 霞鹜文楷 · Regular}{\kai}
 \bigskip
@@ -173,12 +174,12 @@ $60^\circ$ & 2.309 \\
 \rowmark{A}{01 \quad 方正黑体风格}
 \rowmark{B}{02 \quad 思源黑体风格}
 \rowmark{C}{03 \quad 思源宋体风格}
-\tagline{03 \quad 中西混排与标点}\par\medskip
+\tagline{03 \quad 中西混排与数学}\par\medskip
 {\sz{12}{22}《山河入卷》第一辑（2027）——河流、山城与人。\\
 河宽为 $30\,\mathrm{m}$，比例尺为 1∶500，误差约为 3.55\%。\par}
 \vfill
-\asidebox{审阅建议}{先看第 2、3 页，选择长文正文。再看合字的小字号效果。正文中的“只因”保留为两个普通汉字，只有印记采用专用字形。}
+\tagline{04 \quad 同一标题的两种搭配}\par\medskip
+{\sz{16}{24}\bfseries\YBHSans 2\quad 极值\quad Extremum\hfill\YBHSerif 2\quad 极值\quad Extremum\par}
+\bigskip
+\asidebox{05 \quad 数学公式 \quad / \quad \ifdefined\YBHmathSans 非衬线\else 衬线\fi}{{\sz{16}{26}$w=b\tan\theta$ \hfill $K(\theta)=\displaystyle\frac{2}{\sin 2\theta}$\hfill $b=30\,\mathrm{m}$\par}}
 \end{document}
-
-
-
