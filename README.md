@@ -8,6 +8,8 @@
 
 ![山河入卷八页样张](proofs/preview.png)
 
+[独立可配置模板](https://github.com/yiwubianjihui/ybh-shanhe) · [多语言和 Emoji 样张](proofs/languages.pdf)
+
 ## 第二次审定
 
 [默认样张](proofs/review.pdf) 使用宋体正文、衬线公式和黑体小标题。[切换对照](proofs/alternate.pdf) 使用黑体正文、非衬线公式和宋体小标题。第 5、6、8 页适合并排看。首三页固定。三个参数可独立设置，选项均为 serif 和 sans。

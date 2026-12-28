@@ -9,3 +9,6 @@ __pycache__/
 *.otf
 *.ttf
 *.ttc
+
+templates/shanhe/fonts/
+templates/shanhe/specimen.pdf

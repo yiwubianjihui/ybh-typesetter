@@ -9,6 +9,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 for role, default in [('text', 'serif'), ('math', 'serif'), ('heading', 'sans')]:
     parser.add_argument('--' + role, choices=['serif', 'sans'], default=default)
 parser.add_argument('--plain', action='store_true', help='Use plain text instead of optional seals')
+parser.add_argument('--specimen', action='store_true')
 args = parser.parse_args()
 u = Path(os.environ['LOCALAPPDATA']) / 'Microsoft/Windows/Fonts'
 w = Path(os.environ['WINDIR']) / 'Fonts'
@@ -34,7 +35,7 @@ for family, files in [
         print('Incomplete CJK fallback:', family)
 for role, filename in [('WKja', 'KleeOne-Regular.ttf'), ('WKtc', 'LXGWWenKaiTC-Regular.ttf'),
                        ('WKkr', 'LXGWWenKaiKR-Regular.ttf'), ('Emoji', 'NotoEmoji-Regular.ttf')]:
-    font = next((base / filename for base in (u, w) if (base / filename).is_file()), None)
+    font = next((base / filename for base in (Path('fonts'), u, w) if (base / filename).is_file()), None)
     if font:
         defs.append(r'\def\file' + role + '{' + filename + '}')
         defs.append(r'\def\path' + role + '{' + font.parent.as_posix() + '/}')
@@ -56,4 +57,4 @@ if (u / 'SourceHanSerif.ttc').is_file():
 Path('machine.tex').write_text('\n'.join(defs) + '\n', encoding='utf8')
 for _ in range(2):
     subprocess.run(['xelatex', '-no-shell-escape', '-halt-on-error',
-                    '-interaction=batchmode', 'review.tex'], check=True)
+                    '-interaction=batchmode', 'specimen.tex' if args.specimen else 'review.tex'], check=True)

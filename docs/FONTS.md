@@ -28,7 +28,7 @@
 
 样张加载 Windows 用户字体目录中的 SourceHanSerif.ttc 时，可用 fonttools 按内部名称发现地区 Regular，命令为 \YBHSerifja、\YBHSerifkr、\YBHSeriftc、\YBHSerifhk。WK 的地区命令为 \YBHWKja、\YBHWKtc、\YBHWKkr，表情用 \YBHEmoji{…}。只在对应字体可用时定义。所需文件名见 templates/shanhe/build.py。
 
-已实测简中、西文、日文 Klee One 和 U+20000 的两条回退路径。地区宋体四个索引可加载，尚需逐地区校字。本机缺 LXGWWenKaiTC-Regular.ttf、LXGWWenKaiKR-Regular.ttf、NotoEmoji-Regular.ttf，暂未验证这三项。后续需验证整段语言切换、Emoji 字素簇、自动斜体映射及跨平台回退。当前样张用显式命令，未实现编辑器自动识别。
+已实测简中、西文、日文 Klee One 和 U+20000 的两条回退路径。地区宋体四个索引可加载，尚需逐地区校字。已在 [多语言实样](../proofs/languages.pdf) 验证 TC、KR、Klee One、Inter Italic 及 Noto Emoji 六个单码位字形。另附两套可选标题字。后续需验证整段语言切换、Emoji 字素簇、自动斜体映射及跨平台回退。当前样张用显式命令，未实现编辑器自动识别。
 
 ## 八页基准
 
@@ -73,3 +73,13 @@
 ## 第二轮复核
 
 正文、公式和小标题各两种选择，共 8 种组合在 Windows、TeX Live 2026 上分别编译两遍。其中一组使用普通文字印记，另七组使用专用合字。PyMuPDF 检查了页数、开本、字体嵌入、页面边界、英文标题、数字 2 与“极值”的字体和公式中 tan 与变量的字形来源。8 组通过。含合字版的前三页与 24be927 的 PDF 逐页渲染相同。保留默认和反向组合两份 PDF 供复核。
+
+## 开源扩展字体
+
+在 templates/shanhe 目录运行 python -m pip install fonttools，再运行 python fetch_fonts.py 和 python build.py --specimen。字体仅保存到项目 fonts 目录，脚本逐项校验 SHA-256。首次下载需要网络。独立模板见 [山河入卷](https://github.com/yiwubianjihui/ybh-shanhe)。
+
+- [霞鹜文楷 TC v1.530](https://github.com/lxgw/LxgwWenKaiTC/releases/tag/v1.530) 和 [KR v0.902](https://github.com/lxgw/LxgwWenKaiKR/releases/tag/v0.902) 用于 WK 地区变体。
+- [Noto Emoji](https://github.com/google/fonts/tree/main/ofl/notoemoji) 从可变字体在本地生成 400 字重，适配 XeLaTeX 单色印刷。彩色表情、旗帜及合成序列另测。
+- [站酷小薇](https://github.com/google/fonts/tree/main/ofl/zcoolxiaowei) 用于标题，[马善政](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 用于题签。正文不依赖装饰字体。
+
+五款字体均按 SIL OFL 1.1 提供，适用上游各自版权和许可证。未把独立字体文件纳入本项目代码许可。再分发字体时须同时保留对应声明及授权文本。

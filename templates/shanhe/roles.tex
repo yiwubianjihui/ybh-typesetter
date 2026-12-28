@@ -70,7 +70,7 @@
 \fi
 \ifdefined\fileEmoji
   \newfontfamily\emojiFace[Path=\pathEmoji]{\fileEmoji}
-  \newcommand\YBHEmoji[1]{{\emojiFace #1}}
+  \newcommand\YBHEmoji[1]{{\makexeCJKinactive\emojiFace #1}}
 \fi
 
 \newcommand\regionalSerif[1]{%
@@ -87,3 +87,6 @@
 \regionalSerif{kr}
 \regionalSerif{tc}
 \regionalSerif{hk}
+
+\IfFileExists{fonts/MaShanZheng-Regular.ttf}{\newCJKfontfamily\MaShan[Path=fonts/]{MaShanZheng-Regular.ttf}}{}
+\IfFileExists{fonts/ZCOOLXiaoWei-Regular.ttf}{\newCJKfontfamily\XiaoWei[Path=fonts/]{ZCOOLXiaoWei-Regular.ttf}}{}
