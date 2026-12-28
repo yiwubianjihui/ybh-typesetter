@@ -83,3 +83,9 @@
 - [站酷小薇](https://github.com/google/fonts/tree/main/ofl/zcoolxiaowei) 用于标题，[马善政](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 用于题签。正文不依赖装饰字体。
 
 五款字体均按 SIL OFL 1.1 提供，适用上游各自版权和许可证。未把独立字体文件纳入本项目代码许可。再分发字体时须同时保留对应声明及授权文本。
+
+## 字形选集与排版器接入
+
+[山河入卷 v0.2.0](https://github.com/yiwubianjihui/ybh-shanhe/releases/tag/v0.2.0) 已提供 [两页试排](https://github.com/yiwubianjihui/ybh-shanhe/blob/v0.2.0/proofs/collection.pdf)、[字体目录](https://github.com/yiwubianjihui/ybh-shanhe/blob/v0.2.0/templates/shanhe/catalog.json) 与 [安装和许可](https://github.com/yiwubianjihui/ybh-shanhe/blob/v0.2.0/docs/COLLECTION.md)。由独立仓库维护扩展字体。
+
+M1 保存 titlefont、latin、wk，兼容旧设置中的缺省值 serif、auto、tc。wk=iansui 仅用于显式标记的台湾段落。按芫荽、霞鹜文楷 TC、以遍黑体的顺序查字，西文沿用 Inter Italic。用“臺灣汉𠀀 ABC”验证命中的字体。M2 为局部文字提供按需字体菜单，缺字体时明确提示。保留 851 作者自定许可标记，避免与 OFL 混淆。长文正文和数学默认值保持不变。
